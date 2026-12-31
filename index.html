@@ -96,6 +96,12 @@
     <span class="arrow">›</span>
   </a>
 
+  <a href="/saju/2027" id="y27Card" class="card">
+    <span class="ico" style="background:#141c36;color:#f4dfa4;">📅</span>
+    <span class="txt"><h4>2027 열두 달 운세 달력</h4><p>나설 달과 쉴 달을 한눈에 · 19,000원</p></span>
+    <span class="arrow">›</span>
+  </a>
+
   <a href="https://pf.kakao.com/_xofcwX/chat" class="card">
     <span class="ico kakao">💬</span>
     <span class="txt"><h4>카카오톡 1:1 상담</h4><p>궁금한 거 편하게 물어보세요</p></span>
@@ -130,6 +136,7 @@ const params = new URLSearchParams(location.search);
 const src = params.get('src') || 'direct';
 const reportUrl = '/saju/'; // 같은 프로젝트 안이라 상대경로로 연결
 document.getElementById('reportLink').href = reportUrl + '?src=' + encodeURIComponent(src);
+document.getElementById('y27Card').href = '/saju/2027?src=' + encodeURIComponent(src);
 </script>
 </body>
 </html>
