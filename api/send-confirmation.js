@@ -108,7 +108,10 @@ async function sendLMS({ to, name, productTitle, price }) {
 // ─────────────────────────────────────────────
 async function sendCustomerEmail({ email, name, productTitle, price, now }) {
   const { data, error } = await resend.emails.send({
-    from: '달빛사주 <onboarding@resend.dev>',
+    // 고객에게 가는 메일은 인증된 우리 도메인에서 보낸다.
+    // (onboarding@resend.dev 는 시험용 주소라 계정 주인 메일 말고는 403으로 거절됨)
+    from: process.env.MAIL_FROM || '달빛사주 <saju@pungsufairy.com>',
+    replyTo: process.env.ADMIN_EMAIL || undefined, // 손님이 답장하면 관리자 메일함으로 온다
     to: [email],
     subject: `달빛사주 사주풀이 - ${name ? name + '님 ' : ''}${productTitle}`,
     html: `
